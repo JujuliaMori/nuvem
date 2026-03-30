@@ -1,0 +1,56 @@
+body {
+    margin: 0;
+    padding: 0;
+    background-color: #1a1a1a; /* Fundo escuro */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    overflow: hidden;
+}
+
+.container {
+    position: relative;
+    width: 320px;
+    height: 400px;
+}
+
+/* Criando a Nuvem */
+.cloud {
+    position: relative;
+    width: 320px;
+    height: 100px;
+    background: #fff;
+    border-radius: 100px;
+    filter: drop-shadow(0 0 20px #fff);
+    z-index: 10;
+}
+
+.cloud::before {
+    content: '';
+    position: absolute;
+    top: -50px;
+    left: 40px;
+    width: 110px;
+    height: 110px;
+    background: #fff;
+    border-radius: 50%;
+    box-shadow: 90px 0 0 30px #fff;
+}
+
+/* Estilo das gotas de chuva */
+.drop {
+    position: absolute;
+    top: 100px;
+    background: rgba(255, 255, 255, 0.5);
+    width: 2px;
+    height: 10px;
+    animation: animate 1s linear infinite;
+}
+
+@keyframes animate {
+    0% { transform: translateY(0); opacity: 0; }
+    10% { opacity: 1; }
+    70% { opacity: 1; }
+    100% { transform: translateY(400px); opacity: 0; }
+}
